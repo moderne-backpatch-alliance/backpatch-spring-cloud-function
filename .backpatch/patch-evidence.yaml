@@ -1,0 +1,29 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.2.12.1-backpatch-00001
+baseline: v3.2.12+backpatch.baseline
+fixes:
+  - cve: CVE-2026-40989
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-function/commit/6bcd55803c5a2ce0adec794fee1e03c2fac36cf9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40989
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-function/compare/c522b85~1...1a0e9ce
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-function-context
+    note: New in this release; ported onto 3.2.12; fixed at 3.2.12.1-backpatch-00001 (backpatch-spring-cloud-function@c522b85..1a0e9ce).
+  - cve: CVE-2026-40990
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-function/commit/6bcd55803c5a2ce0adec794fee1e03c2fac36cf9
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40990
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-function/compare/c522b85~1...1a0e9ce
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-function-context
+    note: New in this release; ported onto 3.2.12; fixed at 3.2.12.1-backpatch-00001 (backpatch-spring-cloud-function@c522b85..1a0e9ce).
+tests:
+  commit: 1a0e9cedb70e9405852b99cf79651bc1b3ecd82a
+  command: mvn -B -T1 -pl spring-cloud-function-context -am -Dmaven.javadoc.skip=true -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
+  report: spring-cloud-function-context-3.2.12.1-backpatch-00001-tests.zip
+  report_sha256: 4f3be60aa9d30eeaac472c6b5223577484fea694c2f0e42114fb8216c633ab9c
+  result: pass
+  note: 243 tests at the patch commit, 12 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 3.2.12 jar names Build-Jdk-Spec 11).
