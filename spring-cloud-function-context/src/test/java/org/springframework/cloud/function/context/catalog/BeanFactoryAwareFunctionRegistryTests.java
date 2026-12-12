@@ -29,6 +29,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -104,6 +105,30 @@ public class BeanFactoryAwareFunctionRegistryTests {
 	@BeforeEach
 	public void before() {
 		System.clearProperty("spring.cloud.function.definition");
+	}
+
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@Test
+	public void testCompositionWithNonExistingFunction() throws Exception {
+		FunctionCatalog catalog = this.configureCatalog(CompositionWithNullReturnInBetween.class);
+		for (int i = 0; i < 10; i++) {
+			catalog.lookup("echo1|any");
+		}
+		Field functionRegistrationsField =  ReflectionUtils.findField(catalog.getClass(), "functionRegistrations");
+		functionRegistrationsField.setAccessible(true);
+		Set<FunctionRegistration> functionRegistrations = (Set) functionRegistrationsField.get(catalog);
+		assertThat(functionRegistrations.size()).isEqualTo(1);
+		FunctionRegistration registration = functionRegistrations.iterator().next();
+		assertThat(registration.getNames().size()).isEqualTo(1);
+		assertThat(registration.getNames().iterator().next()).isEqualTo("echo1");
+
+		for (int i = 0; i < 10; i++) {
+			catalog.lookup("echo1|any|foo|bar|bye");
+		}
+		assertThat(functionRegistrations.size()).isEqualTo(1);
+		registration = functionRegistrations.iterator().next();
+		assertThat(registration.getNames().size()).isEqualTo(1);
+		assertThat(registration.getNames().iterator().next()).isEqualTo("echo1");
 	}
 
 	@Test
@@ -1433,4 +1458,24 @@ public class BeanFactoryAwareFunctionRegistryTests {
 			this.data = data;
 		}
 	}
+
+	@EnableAutoConfiguration
+	@Configuration
+	public static class CompositionWithNullReturnInBetween {
+
+		@Bean
+		public Function<String, String> echo1() {
+			return v -> null;
+		}
+		@Bean
+		public Function<String, String> echo2() {
+			return v -> {
+				if (v == null) {
+					return "null";
+				}
+				return v;
+			};
+		}
+	}
+
 }
