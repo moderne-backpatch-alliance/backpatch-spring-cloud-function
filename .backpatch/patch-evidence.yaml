@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 4.0.6.1-backpatch-00001
+baseline: v4.0.6+backpatch.baseline
+fixes:
+  - cve: CVE-2024-22271
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-function/commit/59fe298b67fcb9249db727a7b3a33612fc7a9f75
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-22271
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-function/commit/51708a8
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-function-context
+    note: New in this release; ported onto 4.0.6; fixed at 4.0.6.1-backpatch-00001 (backpatch-spring-cloud-function@51708a8).
+tests:
+  commit: 51708a8086f244a90aed1eb51dc843b7bb9f3051
+  command: mvn -B -T1 -pl spring-cloud-function-context -am -Dmaven.javadoc.skip=true -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
+  report: spring-cloud-function-context-4.0.6.1-backpatch-00001-tests.zip
+  report_sha256: bb4dd53cd10301931a4c68bada42f09e4c7eee7a93258dc336f3380a65162e52
+  result: pass
+  note: 201 tests at the patch commit, 11 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 4.0.6 jar names Build-Jdk-Spec 17).
